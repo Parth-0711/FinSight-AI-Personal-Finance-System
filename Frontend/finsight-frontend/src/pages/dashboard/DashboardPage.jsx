@@ -8,6 +8,8 @@ import { downloadReport } from "../../services/reportService";
 import IncomeExpenseChart from "../../components/charts/IncomeExpenseChart";
 import { getExpenses } from "../../services/expenseService";
 import ExpenseCategoryPieChart from "../../components/charts/ExpenseCategoryPieChart";
+// import Chatbot from "../components/chatbot/Chatbot";
+import Chatbot from "../../components/chatbot/Chatbot";
 
 import {
   getDashboardSummary,
@@ -199,7 +201,9 @@ const handleDownloadReport = async () => {
   data={expenseChartData}
 />
 
+    <Chatbot />
     </DashboardLayout>
+
   );
 }
 

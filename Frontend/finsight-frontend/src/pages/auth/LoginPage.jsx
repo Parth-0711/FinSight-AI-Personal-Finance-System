@@ -21,7 +21,7 @@ function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+console.log("Sending Login Data:", formData);
     try {
 
       const response =
@@ -45,42 +45,59 @@ function LoginPage() {
   };
 
   return (
-    <div className="container mt-5">
-
-      <h2>Login</h2>
-
-      <form onSubmit={handleSubmit}>
-
-        <input
-          className="form-control mb-3"
-          placeholder="Email"
-          name="email"
-          onChange={handleChange}
-        />
-
-        <input
-          type="password"
-          className="form-control mb-3"
-          placeholder="Password"
-          name="password"
-          onChange={handleChange}
-        />
-
-        <button
-          className="btn btn-primary"
-          type="submit"
-        >
+    <div
+      className="d-flex justify-content-center align-items-center"
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "#f8f9fa"
+      }}
+    >
+      <div
+        className="card shadow p-4"
+        style={{
+          width: "400px",
+          borderRadius: "15px"
+        }}
+      >
+        <h2 className="text-center mb-4">
           Login
-        </button>
+        </h2>
 
-        <p className="mt-3 text-center">
-  Don't have an account?{" "}
-  <Link to="/register">
-    Register here
-  </Link>
-</p>
+        <form onSubmit={handleSubmit}>
 
-      </form>
+          <input
+            className="form-control mb-3"
+            placeholder="Email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+          />
+
+          <input
+            type="password"
+            className="form-control mb-3"
+            placeholder="Password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+          />
+
+          <button
+            className="btn btn-primary w-100"
+            type="submit"
+          >
+            Login
+          </button>
+
+          <p className="mt-3 text-center">
+            Don't have an account?{" "}
+            <Link to="/register">
+              Register here
+            </Link>
+          </p>
+
+        </form>
+      </div>
     </div>
   );
 }

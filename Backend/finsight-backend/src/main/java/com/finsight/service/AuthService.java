@@ -66,10 +66,20 @@ public class AuthService {
 
         throw new RuntimeException("Invalid email or password");
     }
+//        boolean matches =
+//                passwordEncoder.matches(
+//                        request.getPassword(),
+//                        user.getPassword());
+//
+//        System.out.println("Matches = " + matches);
+//        if (!matches) {
+//            throw new RuntimeException("Invalid email or password");
+//        }
 
     String token =
             jwtService.generateToken(user.getEmail());
 
+        System.out.println("Token = " + token);
     return new AuthResponse(token);
 }
 }
